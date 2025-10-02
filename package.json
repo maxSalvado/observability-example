@@ -1,0 +1,46 @@
+{
+  "name": "otel-angular-demo",
+  "version": "0.0.8",
+  "private": true,
+  "scripts": {
+    "start": "ng serve",
+    "build": "ng build"
+  },
+  "dependencies": {
+    "@angular/animations": "^18.2.0",
+    "@angular/common": "^18.2.0",
+    "@angular/compiler": "^18.2.0",
+    "@angular/core": "^18.2.0",
+    "@angular/forms": "^18.2.0",
+    "@angular/platform-browser": "^18.2.0",
+    "@angular/platform-browser-dynamic": "^18.2.0",
+    "@angular/router": "^18.2.0",
+    "rxjs": "^7.8.1",
+    "zone.js": "^0.14.10",
+    "@opentelemetry/api": "1.9.0",
+    "@opentelemetry/core": "2.1.0",
+    "@opentelemetry/resources": "2.1.0",
+    "@opentelemetry/sdk-trace-base": "2.1.0",
+    "@opentelemetry/sdk-trace-web": "2.1.0",
+    "@opentelemetry/context-zone": "2.1.0",
+    "@opentelemetry/exporter-trace-otlp-http": "0.205.0",
+    "@opentelemetry/otlp-transformer": "0.205.0",
+    "@opentelemetry/instrumentation": "0.205.0",
+    "@opentelemetry/instrumentation-fetch": "0.205.0",
+    "@opentelemetry/instrumentation-xml-http-request": "0.205.0",
+    "@opentelemetry/instrumentation-document-load": "0.50.0"
+  },
+  "overrides": {
+    "@opentelemetry/api": "1.9.0",
+    "@opentelemetry/core": "2.1.0",
+    "@opentelemetry/resources": "2.1.0",
+    "@opentelemetry/sdk-trace-base": "2.1.0",
+    "@opentelemetry/sdk-trace-web": "2.1.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^18.2.0",
+    "@angular/cli": "^18.2.0",
+    "@angular/compiler-cli": "^18.2.0",
+    "typescript": "~5.5.4"
+  }
+}

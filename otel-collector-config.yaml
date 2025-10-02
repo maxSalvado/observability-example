@@ -1,0 +1,39 @@
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318   # (leave CORS off here; Nginx sets CORS)
+      grpc:
+        endpoint: 0.0.0.0:4317
+
+processors:
+  transform/set-service-name:
+    error_mode: ignore
+    trace_statements:
+      - context: resource
+        statements:
+          # Name browser (web JS) telemetry as 'angular-frontend'
+          - set(attributes["service.name"], "angular-frontend")
+            where attributes["telemetry.sdk.language"] == "webjs"
+          # (Optional) also name Python traces, in case backend didn't set it
+          - set(attributes["service.name"], "flask-backend")
+            where attributes["telemetry.sdk.language"] == "python"
+  batch: {}
+
+exporters:
+  otlphttp/jaeger:
+    endpoint: http://jaeger:4318
+  logging:
+    loglevel: info
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [transform/set-service-name, batch]
+      exporters: [otlphttp/jaeger, logging]
+  telemetry:
+    logs:
+      level: info
+    metrics:
+      address: 0.0.0.0:8888

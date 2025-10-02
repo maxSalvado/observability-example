@@ -1,0 +1,53 @@
+<div id="panel" class="card">
+  <h1 class="panel-title">{{ title }}</h1>
+  <p class="small">Angular → Flask with OpenTelemetry (traces/logs/metrics)</p>
+  <hr class="line-divider">
+  <div class="controls">
+    <div class="panel-lever">
+      <label class="panel-label">Latency (ms): {{ delay() }}</label>
+      <input type="range" min="0" max="2000" [value]="delay()" (input)="delay.set($any($event.target).valueAsNumber)" />
+    </div>
+    <div class="panel-lever">
+      <label class="panel-label">Error rate (0–1): {{ errorRate() }}</label>
+      <input type="range" min="0" max="1" step="0.05" [value]="errorRate()"
+        (input)="errorRate.set($any($event.target).valueAsNumber)" />
+    </div>
+  </div>
+
+  <button class="primary" (click)="callApi()" [disabled]="loading()">Get quote</button>
+
+  <button (click)="toggleAutoRequests()">
+    {{ autoActive() ? 'Stop auto traffic' : 'Start auto traffic (5 req/sec)' }}
+  </button>
+
+  <!--  -->
+  <blockquote class="quote">
+    {{ quoteText }}
+  </blockquote>
+
+  <span *ngIf="autoActive()" style="margin-left: 8px; opacity: 0.7;">
+    auto: delay={{ delay() }}ms, error={{ errorRate() | number:'1.2-2' }}
+  </span>
+
+  <div *ngIf="loading()">Loading…</div>
+
+  <div *ngIf="error()" class="err">Error: {{ error() }}</div>
+  <div *ngIf="result()" class="success">
+    <h3>Result</h3>
+    <pre>{{ result() | json }}</pre>
+  </div>
+</div>
+
+
+
+<div class="space-floater">
+  <div class="space-floater__path">
+    <div class="space-floater__rot">
+      <div class="space-floater__zoom">
+        <div id="character"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="background"></div>
